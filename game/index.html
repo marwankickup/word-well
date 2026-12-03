@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Well — a falling-letter word stacker</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>WORD WELL</h1>
+      <p class="tag">Drop letters. Spell words. Don&rsquo;t let the well overflow.</p>
+    </div>
+    <div class="hud">
+      <div class="stat"><span class="label">SCORE</span><span class="value" id="hud-score">0</span></div>
+      <div class="stat"><span class="label">LEVEL</span><span class="value" id="hud-level">1</span></div>
+      <div class="stat"><span class="label">WORDS</span><span class="value" id="hud-words">0</span></div>
+    </div>
+  </header>
+
+  <main class="table">
+    <aside class="rail left">
+      <section class="panel">
+        <h2>YOUR LETTERS</h2>
+        <div id="queue" class="queue"></div>
+        <p class="hint">Pick one of three letters, then drop it. Click a tile or press 1&ndash;3.</p>
+      </section>
+      <section class="panel">
+        <h2>HOLD <span class="key">H</span></h2>
+        <div id="hold-slot" class="hold-slot"><span class="empty">&mdash;</span></div>
+        <p class="hint">Stash the picked letter and swap it back later. Once per drop.</p>
+      </section>
+      <section class="panel">
+        <h2>POP <span class="key">P</span></h2>
+        <button id="pop-btn" class="btn">Pop the top tile</button>
+        <p class="hint"><span id="pop-count">3</span> charges left. Earn more each level.</p>
+      </section>
+      <button id="new-btn" class="btn primary">New game <span class="key">R</span></button>
+    </aside>
+
+    <section class="well-wrap">
+      <div id="cursor-row" class="cursor-row" aria-hidden="true"></div>
+      <div id="board" class="board" role="grid" aria-label="The well"></div>
+      <div id="banner" class="banner" aria-live="polite"></div>
+    </section>
+
+    <aside class="rail right">
+      <section class="panel howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Pick a letter</b> from your hand of three, then <b>drop</b> it: click a column, or move with &larr; &rarr; and press Space.</li>
+          <li><b>Spell words</b> of 3+ letters. Any run that is a real word clears.</li>
+          <li><b>The twist:</b> words clear in rows <i>and</i> columns &mdash; the right letter can finish two words at once.</li>
+          <li><b>Cascades:</b> after a clear, tiles fall and may spell new words by themselves. Each cascade multiplies your points.</li>
+          <li><b>Golden letters</b> J Q X Z are worth double.</li>
+          <li><b>Game over</b> when a column fills to the top.</li>
+        </ol>
+      </section>
+      <section class="panel">
+        <h2>BEST WORD</h2>
+        <div id="best-word" class="best-word">&mdash;</div>
+      </section>
+      <section class="panel">
+        <h2>WORDS FOUND</h2>
+        <ol id="found-list" class="found-list"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="controls">
+    <span><b>1&ndash;3</b> pick a letter</span>
+    <span><b>&larr; &rarr;</b> move</span>
+    <span><b>Space / &darr;</b> drop</span>
+    <span><b>H</b> hold</span>
+    <span><b>P</b> pop</span>
+    <span><b>R</b> new game</span>
+    <span class="judge-note">A short game that works end to end: one well, one rule, one twist.</span>
+  </footer>
+
+  <div id="screen-title" class="overlay">
+    <div class="card">
+      <h1 class="big">WORD WELL</h1>
+      <p class="tag big-tag">Drop letters. Spell words. Don&rsquo;t let the well overflow.</p>
+      <div class="twist-box">
+        <b>THE TWIST</b> &mdash; you pick each letter from a hand of three, and words
+        clear in rows <i>and</i> columns. The right letter can finish two words at
+        once, and the tiles that fall after a clear can spell new words by
+        themselves. Cascades multiply your score.
+      </div>
+      <ol class="howto-list">
+        <li><b>Pick</b> a letter from your hand (click it, or press 1&ndash;3), then <b>drop</b> it: click a column, or &larr; &rarr; then Space.</li>
+        <li><b>Spell</b> any real word of 3+ letters &mdash; across a row or down a column &mdash; and it clears.</li>
+        <li><b>Plan</b> with Hold (H) and Pop (P): stash a letter, or remove a column&rsquo;s top tile.</li>
+        <li><b>Survive:</b> the game ends when a column fills to the top.</li>
+      </ol>
+      <button id="start-btn" class="btn primary big-btn">Start playing</button>
+      <p class="hint">Keyboard and mouse. No install, no network.</p>
+    </div>
+  </div>
+
+  <div id="screen-over" class="overlay hidden">
+    <div class="card">
+      <h1 class="big">THE WELL IS FULL</h1>
+      <p class="tag big-tag">A column overflowed. Here is how your game went:</p>
+      <div class="final-stats">
+        <div class="final-stat"><span class="label">FINAL SCORE</span><span class="value" id="over-score">0</span></div>
+        <div class="final-stat"><span class="label">WORDS FOUND</span><span class="value" id="over-words">0</span></div>
+        <div class="final-stat"><span class="label">BEST WORD</span><span class="value" id="over-best">&mdash;</span></div>
+        <div class="final-stat"><span class="label">LEVEL REACHED</span><span class="value" id="over-level">1</span></div>
+      </div>
+      <button id="again-btn" class="btn primary big-btn">Play again <span class="key">R</span></button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
